@@ -1,15 +1,42 @@
-# Projeto
+# Instruções do projeto
 
-O **Clone TabNews IA** é um projeto inspirado no TabNews, com o objetivo de explorar recursos de inteligência artificial em uma aplicação de conteúdo e comunidade.
+## Contexto
 
-## Tecnologias
+O **Clone TabNews IA** é inspirado no TabNews e explora recursos de inteligência
+artificial em uma aplicação de conteúdo e comunidade.
 
-- Next.js com App Router.
-- React.
-- Interface e conteúdo em português do Brasil.
+## Stack e estrutura
+
+- Next.js 16 com App Router, React e JavaScript.
+- A interface e os textos voltados ao usuário devem estar em português do
+  Brasil.
+- `app/layout.js` define o layout raiz, metadados e estilos globais.
+- `app/page.js` implementa a página inicial.
+- `app/globals.css` contém os estilos globais e da página inicial.
+- `app/confetti.js` encapsula a animação de confetes no cliente.
+
+## Convenções de implementação
+
+- Prefira Server Components. Use `"use client"` apenas onde houver interação ou
+  APIs do navegador e mantenha essa fronteira no menor componente possível.
+- Mantenha as mudanças simples e focadas; evite dependências, abstrações e
+  alterações não necessárias para a tarefa.
+- Em chamadas externas, verifique o status HTTP e valide os dados recebidos.
+  Defina explicitamente o cache e a revalidação conforme a atualidade necessária.
+- Preserve a animação de confetes, salvo solicitação explícita para removê-la.
+- Use HTML semântico e preserve acessibilidade, metadados e comportamento
+  responsivo.
+- Não altere nem corrija problemas preexistentes fora do escopo solicitado.
 
 ## Comandos
 
 - `npm run dev`: inicia o servidor de desenvolvimento.
 - `npm run build`: gera a versão de produção.
 - `npm start`: inicia o servidor de produção.
+- `npm run lint`: verifica o código com ESLint e as regras do Next.js.
+- `npm run format`: formata os arquivos incluídos na configuração do Prettier.
+- `npm run format:check`: verifica a formatação sem modificar arquivos.
+
+Após mudanças de código, execute os comandos de lint, formatação e build
+adequados ao escopo. Não há um comando de testes automatizados configurado no
+momento.
