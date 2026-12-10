@@ -1,12 +1,12 @@
 import Confetti from "./confetti";
 
-export const dynamic = "force-dynamic";
-
 const TABNEWS_CONTENTS_API =
   "https://www.tabnews.com.br/api/v1/contents?per_page=1";
 
 async function getPublishedContentTotal() {
-  const response = await fetch(TABNEWS_CONTENTS_API, { cache: "no-store" });
+  const response = await fetch(TABNEWS_CONTENTS_API, {
+    next: { revalidate: 300 },
+  });
 
   if (!response.ok) {
     throw new Error(
