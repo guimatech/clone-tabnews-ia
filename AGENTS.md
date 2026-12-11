@@ -40,3 +40,12 @@ artificial em uma aplicação de conteúdo e comunidade.
 Após mudanças de código, execute os comandos de lint, formatação e build
 adequados ao escopo. Não há um comando de testes automatizados configurado no
 momento.
+
+## Pull requests
+
+- Use `.github/pull_request_template.md` como padrão para a descrição de todos
+  os pull requests. Preserve as seções e sua ordem, preencha os campos
+  obrigatórios e mantenha os comentários de orientação do modelo.
+- Escreva o título e a descrição do pull request como o título e o corpo
+  desejados para o commit de Squash Merge na `main`. Integre alterações à
+  `main` sempre usando Squash Merge.
