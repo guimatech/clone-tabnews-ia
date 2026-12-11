@@ -36,10 +36,11 @@ artificial em uma aplicação de conteúdo e comunidade.
 - `npm run lint`: verifica o código com ESLint e as regras do Next.js.
 - `npm run format`: formata os arquivos incluídos na configuração do Prettier.
 - `npm run format:check`: verifica a formatação sem modificar arquivos.
+- `npm test`: gera o build de produção e verifica a home e uma rota inexistente
+  por HTTP.
 
 Após mudanças de código, execute os comandos de lint, formatação e build
-adequados ao escopo. Não há um comando de testes automatizados configurado no
-momento.
+adequados ao escopo.
 
 ## Pull requests
 

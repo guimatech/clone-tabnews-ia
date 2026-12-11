@@ -1,0 +1,125 @@
+import { spawn } from "node:child_process";
+import { createServer } from "node:net";
+import { createRequire } from "node:module";
+import { setTimeout as delay } from "node:timers/promises";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+const require = createRequire(import.meta.url);
+const nextCli = require.resolve("next/dist/bin/next");
+const hostname = "127.0.0.1";
+let server;
+let serverOutput = "";
+let baseUrl;
+
+function getAvailablePort() {
+  return new Promise((resolve, reject) => {
+    const listener = createServer();
+    listener.once("error", reject);
+    listener.listen(0, hostname, () => {
+      const { port } = listener.address();
+      listener.close((error) => {
+        if (error) {
+          reject(error);
+          return;
+        }
+
+        resolve(port);
+      });
+    });
+  });
+}
+
+function captureOutput(stream) {
+  stream.on("data", (chunk) => {
+    serverOutput = `${serverOutput}${chunk}`.slice(-3000);
+  });
+}
+
+async function waitForServer() {
+  const deadline = Date.now() + 30_000;
+  let lastError;
+  let spawnError;
+
+  server.on("error", (error) => {
+    spawnError = error;
+  });
+
+  while (Date.now() < deadline) {
+    if (spawnError) {
+      throw spawnError;
+    }
+
+    if (server.exitCode !== null) {
+      throw new Error(
+        `Next.js encerrou com código ${server.exitCode}.\n${serverOutput}`,
+      );
+    }
+
+    try {
+      const response = await fetch(baseUrl, {
+        signal: AbortSignal.timeout(1_000),
+      });
+      await response.body?.cancel();
+      return;
+    } catch (error) {
+      lastError = error;
+      await delay(250);
+    }
+  }
+
+  throw new Error(`Next.js não iniciou a tempo.\n${serverOutput}`, {
+    cause: lastError,
+  });
+}
+
+async function stopServer() {
+  if (!server || server.exitCode !== null) {
+    return;
+  }
+
+  const exited = new Promise((resolve) => server.once("exit", resolve));
+  server.kill("SIGTERM");
+  await Promise.race([exited, delay(5_000)]);
+
+  if (server.exitCode === null) {
+    server.kill("SIGKILL");
+    await exited;
+  }
+}
+
+describe("respostas HTTP do site em produção", () => {
+  beforeAll(async () => {
+    const port = await getAvailablePort();
+    baseUrl = `http://${hostname}:${port}`;
+    server = spawn(
+      process.execPath,
+      [nextCli, "start", "--hostname", hostname, "--port", String(port)],
+      { stdio: ["ignore", "pipe", "pipe"] },
+    );
+    captureOutput(server.stdout);
+    captureOutput(server.stderr);
+
+    try {
+      await waitForServer();
+    } catch (error) {
+      await stopServer();
+      throw error;
+    }
+  });
+
+  afterAll(stopServer);
+
+  it("retorna 200 e exibe Em Construção na página inicial", async () => {
+    const response = await fetch(`${baseUrl}/`);
+    const html = await response.text();
+
+    expect(response.status).toBe(200);
+    expect(html).toMatch(/<h1\b[^>]*>\s*Em Construção\s*<\/h1>/);
+  });
+
+  it("retorna 404 para um endereço inexistente", async () => {
+    const response = await fetch(`${baseUrl}/rota-inexistente-para-teste`);
+
+    expect(response.status).toBe(404);
+  });
+});
