@@ -13,14 +13,16 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "next": "16.2.12",
+    "next": "16.5.1",
+    "pg": "^8.23.1",
     "react": "^19.2.0",
     "react-confetti": "^6.4.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@vitest/eslint-plugin": "^1.6.28",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.2.12",
+    "eslint-config-next": "16.5.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",

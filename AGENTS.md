@@ -12,8 +12,10 @@ artificial em uma aplicação de conteúdo e comunidade.
   Brasil.
 - `app/layout.js` define o layout raiz, metadados e estilos globais.
 - `app/page.js` implementa a página inicial.
+- `app/api/v1/status/route.js` fornece métricas do banco de dados.
 - `app/globals.css` contém os estilos globais e da página inicial.
 - `app/confetti.js` encapsula a animação de confetes no cliente.
+- `tests/` contém os testes E2E das rotas.
 
 ## Convenções de implementação
 
@@ -27,6 +29,29 @@ artificial em uma aplicação de conteúdo e comunidade.
 - Use HTML semântico e preserve acessibilidade, metadados e comportamento
   responsivo.
 - Não altere nem corrija problemas preexistentes fora do escopo solicitado.
+- Ao alterar a stack, os comandos, a infraestrutura local ou as convenções do
+  projeto, verifique se este arquivo precisa ser atualizado.
+- Toda rota deve ter um teste E2E que acesse o servidor real; rotas que usam o
+  banco devem ser testadas contra um PostgreSQL real, sem mocks.
+- Os testes em `tests/` usam as regras recomendadas do plugin oficial
+  `@vitest/eslint-plugin`.
+- Use `snake_case` para os nomes dos campos em respostas JSON das APIs.
+- Agrupe dependências de status em `dependencies` e identifique cada serviço
+  pelo nome, como `dependencies.database`.
+- Ao relatar mudanças, apresente um resumo estruturado, liste os arquivos
+  alterados com o motivo de cada mudança e informe os testes e seus resultados.
+  Para novas rotas, mostre também o contrato da resposta HTTP/JSON.
+- Inclua nos relatórios a seção `Decisões para você revisar:`; liste as decisões
+  que precisam da aprovação do usuário ou informe que não há nenhuma pendente.
+
+## Banco de dados local
+
+- O PostgreSQL 19.0 é executado pelo Docker Compose definido em `compose.yaml`.
+- `docker compose up -d` inicia o banco; `docker compose down` o interrompe.
+- Os dados persistem no volume `postgres_data`; não remova o volume sem
+  autorização explícita.
+- As credenciais locais e `DATABASE_URL` ficam em `.env.development`, ignorado
+  pelo Git. Nunca versione esse arquivo.
 
 ## Comandos
 
@@ -36,8 +61,8 @@ artificial em uma aplicação de conteúdo e comunidade.
 - `npm run lint`: verifica o código com ESLint e as regras do Next.js.
 - `npm run format`: formata os arquivos incluídos na configuração do Prettier.
 - `npm run format:check`: verifica a formatação sem modificar arquivos.
-- `npm test`: gera o build de produção e verifica a home e uma rota inexistente
-  por HTTP.
+- `npm test`: gera o build de produção e executa os testes E2E contra o servidor
+  e o PostgreSQL reais. Inicie o banco local com `docker compose up -d`.
 
 Após mudanças de código, execute os comandos de lint, formatação e build
 adequados ao escopo.

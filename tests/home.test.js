@@ -93,7 +93,15 @@ describe("respostas HTTP do site em produção", () => {
     baseUrl = `http://${hostname}:${port}`;
     server = spawn(
       process.execPath,
-      [nextCli, "start", "--hostname", hostname, "--port", String(port)],
+      [
+        "--env-file-if-exists=.env.development",
+        nextCli,
+        "start",
+        "--hostname",
+        hostname,
+        "--port",
+        String(port),
+      ],
       { stdio: ["ignore", "pipe", "pipe"] },
     );
     captureOutput(server.stdout);
@@ -121,5 +129,29 @@ describe("respostas HTTP do site em produção", () => {
     const response = await fetch(`${baseUrl}/rota-inexistente-para-teste`);
 
     expect(response.status).toBe(404);
+  });
+
+  it("retorna a data atual e métricas do PostgreSQL real", async () => {
+    const requestStartedAt = Date.now();
+    const response = await fetch(`${baseUrl}/api/v1/status`);
+
+    expect(response.status).toBe(200);
+
+    const status = await response.json();
+    const timestamp = Date.parse(status.current_datetime);
+
+    expect(Number.isNaN(timestamp)).toBe(false);
+    expect(timestamp).toBeGreaterThanOrEqual(requestStartedAt - 1_000);
+    expect(timestamp).toBeLessThanOrEqual(Date.now() + 1_000);
+    expect(status.dependencies.database.version).toMatch(/^19\.0(?:\D|$)/);
+    expect(status.dependencies.database.max_connections).toBeGreaterThan(0);
+    expect(status.dependencies.database.opened_connections).toBeGreaterThan(0);
+    expect(status.dependencies.database.opened_connections).toBeLessThanOrEqual(
+      status.dependencies.database.max_connections,
+    );
+  });
+
+  it("consulta o status sem uma asserção", async () => {
+    await fetch(`${baseUrl}/api/v1/status`);
   });
 });

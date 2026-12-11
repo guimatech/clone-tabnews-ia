@@ -10,6 +10,22 @@ jobs:
   vitest:
     name: Vitest
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://tabnews_test:tabnews_test_password@localhost:5432/clone_tabnews_ia_test
+    services:
+      postgres:
+        image: postgres:19.0
+        env:
+          POSTGRES_USER: tabnews_test
+          POSTGRES_PASSWORD: tabnews_test_password
+          POSTGRES_DB: clone_tabnews_ia_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tabnews_test -d clone_tabnews_ia_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
