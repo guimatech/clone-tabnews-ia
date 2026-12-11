@@ -1,4 +1,4 @@
-name: Pull request checks
+name: ESLint
 
 on:
   pull_request:
@@ -7,8 +7,8 @@ permissions:
   contents: read
 
 jobs:
-  quality:
-    name: ESLint and Prettier
+  lint:
+    name: ESLint
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -21,14 +21,9 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        id: install
         run: npm ci
         env:
-          HUSKY: 0
+          HUSKY: "0"
 
       - name: Run ESLint
         run: npm run lint -- --max-warnings=0
-
-      - name: Check Prettier formatting
-        if: ${{ always() && steps.install.outcome == 'success' }}
-        run: npm run format:check
