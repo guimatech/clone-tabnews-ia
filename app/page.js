@@ -31,7 +31,7 @@ export default async function Home() {
       <Confetti />
       <section className="construction-card" aria-labelledby="page-title">
         <p className="project-label">Clone TabNews IA</p>
-        <h1 id="page-title">Em Construção</h1>
+        <h1 id="page-title">Página inicial fora do ar</h1>
         <p className="construction-message">
           Estamos neste exato momento reconstruindo o TabNews, um lugar na
           internet para quem trabalha com tecnologia e precisa consumir
