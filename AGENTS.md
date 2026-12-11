@@ -41,6 +41,8 @@ artificial em uma aplicação de conteúdo e comunidade.
 - Ao relatar mudanças, apresente um resumo estruturado, liste os arquivos
   alterados com o motivo de cada mudança e informe os testes e seus resultados.
   Para novas rotas, mostre também o contrato da resposta HTTP/JSON.
+- Use emojis ou ícones com moderação para destacar seções e resultados nos
+  relatórios no chat.
 - Ao relatar uma PR no chat, inclua uma tabela dos checks com o resultado e o
   motivo de cada sucesso ou falha.
 - Inclua nos relatórios a seção `Decisões para você revisar:`; liste as decisões
@@ -74,8 +76,8 @@ adequados ao escopo.
 - Use `.github/pull_request_template.md` como padrão para a descrição de todos
   os pull requests. Preserve as seções e sua ordem, preencha os campos
   obrigatórios e mantenha os comentários de orientação do modelo.
-- Omita seções opcionais sem conteúdo e evite títulos que não contribuam para a
-  mensagem do commit de Squash Merge.
+- Omita seções opcionais sem conteúdo; inclua títulos como `Capturas de tela` e
+  `Referências` quando houver material relevante.
 - Se a PR contiver falhas intencionais, inclua na descrição um aviso em uma
   seção `Quebras de propósito`, explicando cada uma.
 - Escreva o título e a descrição do pull request como o título e o corpo
