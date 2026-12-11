@@ -1,4 +1,4 @@
-name: Tests
+name: Vitest
 
 on:
   pull_request:
@@ -7,8 +7,8 @@ permissions:
   contents: read
 
 jobs:
-  production:
-    name: Production build and HTTP tests
+  vitest:
+    name: Vitest
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -25,5 +25,5 @@ jobs:
         env:
           HUSKY: "0"
 
-      - name: Build and test HTTP responses
+      - name: Build and run test suite
         run: npm test
