@@ -150,8 +150,4 @@ describe("respostas HTTP do site em produção", () => {
       status.dependencies.database.max_connections,
     );
   });
-
-  it("consulta o status sem uma asserção", async () => {
-    await fetch(`${baseUrl}/api/v1/status`);
-  });
 });

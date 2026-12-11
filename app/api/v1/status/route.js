@@ -31,10 +31,7 @@ export async function GET() {
   return Response.json({
     current_datetime: new Date().toISOString(),
     dependencies: {
-      database: {
-        ...rows[0],
-        version: "18.0",
-      },
+      database: rows[0],
     },
   });
 }
