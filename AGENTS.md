@@ -74,6 +74,8 @@ adequados ao escopo.
 - Use `.github/pull_request_template.md` como padrão para a descrição de todos
   os pull requests. Preserve as seções e sua ordem, preencha os campos
   obrigatórios e mantenha os comentários de orientação do modelo.
+- Omita seções opcionais sem conteúdo e evite títulos que não contribuam para a
+  mensagem do commit de Squash Merge.
 - Se a PR contiver falhas intencionais, inclua na descrição um aviso em uma
   seção `Quebras de propósito`, explicando cada uma.
 - Escreva o título e a descrição do pull request como o título e o corpo
