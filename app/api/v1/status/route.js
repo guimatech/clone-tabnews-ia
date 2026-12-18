@@ -5,12 +5,34 @@ export const dynamic = "force-dynamic";
 let pool;
 
 function getPool() {
-  if (!process.env.DATABASE_URL) {
-    throw new Error("DATABASE_URL não está configurada.");
-  }
-
   if (!pool) {
-    pool = new Pool({ connectionString: process.env.DATABASE_URL });
+    const { DATABASE_URL, POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB } =
+      process.env;
+
+    if (DATABASE_URL) {
+      const channelBinding = new URL(DATABASE_URL).searchParams.get(
+        "channel_binding",
+      );
+      pool = new Pool({
+        connectionString: DATABASE_URL,
+        enableChannelBinding:
+          channelBinding === "require" || channelBinding === "prefer",
+      });
+    } else {
+      if (!POSTGRES_USER || !POSTGRES_PASSWORD || !POSTGRES_DB) {
+        throw new Error(
+          "Configure DATABASE_URL ou POSTGRES_USER, POSTGRES_PASSWORD e POSTGRES_DB.",
+        );
+      }
+
+      pool = new Pool({
+        host: process.env.POSTGRES_HOST || "localhost",
+        port: process.env.POSTGRES_PORT || 5432,
+        user: POSTGRES_USER,
+        password: POSTGRES_PASSWORD,
+        database: POSTGRES_DB,
+      });
+    }
   }
 
   return pool;

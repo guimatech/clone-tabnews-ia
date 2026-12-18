@@ -102,7 +102,15 @@ describe("respostas HTTP do site em produção", () => {
         "--port",
         String(port),
       ],
-      { stdio: ["ignore", "pipe", "pipe"] },
+      {
+        env: {
+          ...process.env,
+          POSTGRES_USER: "usuario_invalido",
+          POSTGRES_PASSWORD: "senha_invalida",
+          POSTGRES_DB: "banco_invalido",
+        },
+        stdio: ["ignore", "pipe", "pipe"],
+      },
     );
     captureOutput(server.stdout);
     captureOutput(server.stderr);
@@ -149,5 +157,37 @@ describe("respostas HTTP do site em produção", () => {
     expect(status.dependencies.database.opened_connections).toBeLessThanOrEqual(
       status.dependencies.database.max_connections,
     );
+  });
+
+  it("usa as credenciais separadas quando DATABASE_URL não existe", async () => {
+    await stopServer();
+    const port = await getAvailablePort();
+    baseUrl = `http://${hostname}:${port}`;
+    server = spawn(
+      process.execPath,
+      [
+        "--env-file-if-exists=.env.development",
+        nextCli,
+        "start",
+        "--hostname",
+        hostname,
+        "--port",
+        String(port),
+      ],
+      {
+        env: { ...process.env, DATABASE_URL: "" },
+        stdio: ["ignore", "pipe", "pipe"],
+      },
+    );
+    captureOutput(server.stdout);
+    captureOutput(server.stderr);
+    await waitForServer();
+
+    const response = await fetch(`${baseUrl}/api/v1/status`);
+
+    expect(response.status).toBe(200);
+    const status = await response.json();
+    expect(status.dependencies.database.version).toMatch(/^19\.0(?:\D|$)/);
+    expect(status.dependencies.database.opened_connections).toBeGreaterThan(0);
   });
 });
