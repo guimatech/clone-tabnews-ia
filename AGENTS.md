@@ -73,6 +73,11 @@ adequados ao escopo.
 
 ## Pull requests
 
+- Siga o GitHub Flow: comece sempre na `main` atualizada com
+  `git pull --ff-only origin main`, crie uma branch a partir dela e abra um PR
+  quando a alteração estiver pronta.
+- Após o merge do PR, apague a branch remota e a branch local. Não mantenha
+  branches já integradas à `main`.
 - Use `.github/pull_request_template.md` como padrão para a descrição de todos
   os pull requests. Preserve as seções e sua ordem, preencha os campos
   obrigatórios e mantenha os comentários de orientação do modelo.
