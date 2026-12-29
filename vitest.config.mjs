@@ -5,5 +5,8 @@ export default defineConfig({
     environment: "node",
     include: ["tests/**/*.test.js"],
     hookTimeout: 40_000,
+    expect: {
+      requireAssertions: true,
+    },
   },
 });
