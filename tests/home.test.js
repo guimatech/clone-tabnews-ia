@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { createServer } from "node:net";
 import { createRequire } from "node:module";
 import { setTimeout as delay } from "node:timers/promises";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const require = createRequire(import.meta.url);
 const nextCli = require.resolve("next/dist/bin/next");
@@ -88,14 +88,6 @@ async function stopServer() {
 }
 
 describe("respostas HTTP do site em produção", () => {
-  const mockVariavelNaoUsada = vi.fn();
-
-  it("bloqueia a abertura do PR quando o expect nunca e executado", () => {
-    if (false) {
-      expect(true).toBe(true);
-    }
-  });
-
   beforeAll(async () => {
     const port = await getAvailablePort();
     baseUrl = `http://${hostname}:${port}`;
